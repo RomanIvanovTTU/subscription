@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roman Ivanov Events — Подписка на календарь</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #1a1d20;
+      --muted: #6c757d;
+      --primary: #2563eb;
+      --apple: #111827;
+      --success: #16a34a;
+      --error: #dc2626;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .card {
+      background: var(--card);
+      max-width: 420px;
+      width: 100%;
+      padding: 32px 24px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    p.desc {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 28px;
+    }
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-google.recommended {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-apple.recommended {
+      background: var(--apple);
+      color: #fff;
+      border-color: var(--apple);
+    }
+    .status {
+      margin-top: 20px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.4;
+      display: none;
+    }
+    .status.success {
+      display: block;
+      background: #f0fdf4;
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+    }
+    .status.error {
+      display: block;
+      background: #fef2f2;
+      color: var(--error);
+      border: 1px solid #fecaca;
+    }
+    .fallback {
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .fallback a {
+      color: var(--muted);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="badge">Расписание мероприятий</div>
+  <h1>Roman Ivanov Events</h1>
+  <p class="desc">Подпишитесь на календарь, чтобы новые события и обновления автоматически появлялись в вашем телефоне.</p>
+
+  <div class="buttons" id="btnContainer">
+    <button id="googleBtn" class="btn btn-google" onclick="subscribeGoogle()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81Z"/>
+      </svg>
+      Добавить в Google Календарь
+    </button>
+
+    <a id="appleBtn" class="btn btn-apple" href="webcal://calendar.google.com/calendar/ical/d8b47b6ac1b7349288224fb4b0554d79feb3148f7b421d297de9f61b5dbb9dcc%40group.calendar.google.com/public/basic.ics">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.96 1.07.08 2.16-.53 2.83-1.34Z"/>
+      </svg>
+      Добавить в Apple Календарь
+    </a>
+  </div>
+
+  <div id="statusBox" class="status"></div>
+
+  <div class="fallback">
+    Другой календарь? <a href="https://calendar.google.com/calendar/ical/d8b47b6ac1b7349288224fb4b0554d79feb3148f7b421d297de9f61b5dbb9dcc%40group.calendar.google.com/public/basic.ics">Скачать .ics файл</a>
+  </div>
+</div>
+
+<script>
+  // Вставьте ваш Client ID из Google Cloud Console:
+  const CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
+  const CALENDAR_ID = 'd8b47b6ac1b7349288224fb4b0554d79feb3148f7b421d297de9f61b5dbb9dcc@group.calendar.google.com';
+
+  // Определяем платформу и ставим основную кнопку первой
+  const isIOS = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document || /iPad|iPhone|iPod/.test(navigator.userAgent);
+  const container = document.getElementById('btnContainer');
+  const googleBtn = document.getElementById('googleBtn');
+  const appleBtn = document.getElementById('appleBtn');
+
+  if (isIOS) {
+    appleBtn.classList.add('recommended');
+    container.insertBefore(appleBtn, googleBtn);
+  } else {
+    googleBtn.classList.add('recommended');
+  }
+
+  function showStatus(text, type) {
+    const box = document.getElementById('statusBox');
+    box.textContent = text;
+    box.className = 'status ' + type;
+  }
+
+  let tokenClient;
+
+  window.onload = () => {
+    if (window.google && google.accounts) {
+      tokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: CLIENT_ID,
+        scope: 'https://www.googleapis.com/auth/calendar',
+        callback: async (tokenResponse) => {
+          if (tokenResponse.error) {
+            googleBtn.disabled = false;
+            showStatus('Не удалось получить доступ. Попробуйте ещё раз.', 'error');
+            return;
+          }
+          await addCalendarToUser(tokenResponse.access_token);
+        },
+      });
+    }
+  };
+
+  function subscribeGoogle() {
+    if (!tokenClient) {
+      showStatus('Сервис Google ещё загружается, нажмите через пару секунд.', 'error');
+      return;
+    }
+    googleBtn.disabled = true;
+    tokenClient.requestAccessToken({ prompt: 'consent' });
+  }
+
+  async function addCalendarToUser(accessToken) {
+    try {
+      const response = await fetch('https://www.googleapis.com/calendar/v3/users/me/calendarList', {
+        method: 'POST',
+        headers: {
+          'Authorization': 'Bearer ' + accessToken,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          id: CALENDAR_ID,
+          selected: true
+        })
+      });
+
+      if (response.ok) {
+        showStatus('Готово! Календарь «Roman Ivanov Events» добавлен в ваш Google Календарь и скоро появится в приложении на телефоне.', 'success');
+      } else {
+        const err = await response.json();
+        throw new Error(err.error?.message || 'Ошибка API');
+      }
+    } catch (e) {
+      showStatus('Ошибка при добавлении: ' + e.message + '. Убедитесь, что календарь сделан общедоступным.', 'error');
+    } finally {
+      googleBtn.disabled = false;
+    }
+  }
+</script>
+
+</body>
+</html>
